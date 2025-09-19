@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>三角形の面積計算</title>
+</head>
+<body>
+  <h1>三角形の面積を計算</h1>
+  <label>aの長さ: <input type="number" id="a" /></label><br>
+  <label>bの長さ: <input type="number" id="b" /></label><br>
+  <label>cの長さ: <input type="number" id="c" /></label><br><br>
+  <button onclick="calculateArea()">計算する</button>
+  <p id="result"></p>
+
+  <script>
+    function calculateArea() {
+      const a = parseFloat(document.getElementById('a').value);
+      const b = parseFloat(document.getElementById('b').value);
+      const c = parseFloat(document.getElementById('c').value);
+
+      if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        document.getElementById('result').textContent = 'すべての辺を入力してください。';
+        return;
+      }
+
+      if (a + b <= c || a + c <= b || b + c <= a) {
+        document.getElementById('result').textContent = '三角形として成立しません。';
+        return;
+      }
+
+      const s = (a + b + c) / 2;
+      const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+
+      document.getElementById('result').textContent = `三角形の面積は ${area.toFixed(2)} です。`;
+    }
+  </script>
+</body>
+</html>
